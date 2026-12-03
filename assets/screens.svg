@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <clipPath id="p"><rect width="330" height="650" rx="28"/></clipPath>
+    <clipPath id="s"><rect width="330" height="650" rx="28"/></clipPath>
+  </defs>
+  <rect width="1600" height="900" fill="#0F141C"/>
+  <g font-family="Helvetica Neue, Helvetica, sans-serif" text-anchor="middle">
+    <g transform="translate(55 60)">
+      <rect x="-8" y="-8" width="346" height="666" rx="34" fill="#252B36"/>
+      <g clip-path="url(#p)"><rect width="330" height="650" fill="#16191E"/><image href="screens/sidebar.png" x="0" y="0" width="330" height="1190" preserveAspectRatio="xMinYMin meet"/></g>
+      <text x="165" y="712" font-size="26" font-weight="700" fill="#F5F7FA">Pick a language</text>
+      <text x="165" y="748" font-size="19" fill="#AEB7C4">From the Acode sidebar</text>
+    </g>
+    <g transform="translate(445 60)">
+      <rect x="-8" y="-8" width="346" height="666" rx="34" fill="#252B36"/>
+      <g clip-path="url(#p)"><image href="screens/list.png" width="330" height="650" preserveAspectRatio="xMidYMin slice"/></g>
+      <text x="165" y="712" font-size="26" font-weight="700" fill="#F5F7FA">Grouped by screen</text>
+      <text x="165" y="748" font-size="19" fill="#AEB7C4">Untranslated strings first</text>
+    </g>
+    <g transform="translate(835 60)">
+      <rect x="-8" y="-8" width="346" height="666" rx="34" fill="#252B36"/>
+      <g clip-path="url(#p)"><image href="screens/string.png" width="330" height="650" preserveAspectRatio="xMidYMin slice"/></g>
+      <text x="165" y="712" font-size="26" font-weight="700" fill="#F5F7FA">Translate with context</text>
+      <text x="165" y="748" font-size="19" fill="#AEB7C4">Live preview and checks</text>
+    </g>
+    <g transform="translate(1225 60)">
+      <rect x="-8" y="-8" width="346" height="666" rx="34" fill="#252B36"/>
+      <g clip-path="url(#p)"><image href="screens/context.png" width="330" height="650" preserveAspectRatio="xMidYMax slice"/></g>
+      <text x="165" y="712" font-size="26" font-weight="700" fill="#F5F7FA">Learn from others</text>
+      <text x="165" y="748" font-size="19" fill="#AEB7C4">Nearby, similar, other languages</text>
+    </g>
+  </g>
+</svg>

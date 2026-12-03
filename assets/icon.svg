@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Translation Studio</title>
+  <rect width="512" height="512" rx="116" fill="#2563EB"/>
+  <!-- Source string: outlined bubble with a Latin letter -->
+  <path d="M92 104h196a32 32 0 0 1 32 32v124a32 32 0 0 1-32 32H176l-52 44v-44H92a32 32 0 0 1-32-32V136a32 32 0 0 1 32-32z"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="20" stroke-linejoin="round"/>
+  <text x="168" y="236" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-weight="700" font-size="112" fill="#FFFFFF" fill-opacity="0.75">A</text>
+  <!-- Translation: solid bubble with a Devanagari letter -->
+  <path d="M236 208h184a32 32 0 0 1 32 32v124a32 32 0 0 1-32 32h-32v44l-52-44H236a32 32 0 0 1-32-32V240a32 32 0 0 1 32-32z"
+        fill="#FFFFFF" stroke="#2563EB" stroke-width="20" stroke-linejoin="round" paint-order="stroke"/>
+  <text x="328" y="352" text-anchor="middle" font-family="Kohinoor Devanagari, Devanagari MT, sans-serif"
+        font-weight="700" font-size="124" fill="#2563EB">अ</text>
+</svg>

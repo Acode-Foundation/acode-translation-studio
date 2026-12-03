@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <clipPath id="a"><rect x="0" y="0" width="270" height="532" rx="26"/></clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="#0F141C"/>
+  <image href="icon.png" x="88" y="150" width="112" height="112"/>
+  <text x="88" y="340" font-family="Helvetica Neue, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#F5F7FA">Translation Studio</text>
+  <text x="88" y="392" font-family="Helvetica Neue, Helvetica, sans-serif" font-size="27" fill="#AEB7C4">Translate Acode from inside Acode.</text>
+  <g font-family="Helvetica Neue, Helvetica, sans-serif" font-size="21" fill="#D6DCE4">
+    <text x="88" y="456">See where every string appears in the app</text>
+    <text x="88" y="492">Live preview as you type</text>
+    <text x="88" y="528">Send a pull request, with or without a token</text>
+  </g>
+  <g fill="#2563EB">
+    <rect x="70" y="440" width="6" height="22" rx="3"/>
+    <rect x="70" y="476" width="6" height="22" rx="3"/>
+    <rect x="70" y="512" width="6" height="22" rx="3"/>
+  </g>
+  <g transform="translate(958 70)">
+    <rect x="-8" y="-8" width="286" height="548" rx="32" fill="#252B36"/>
+    <g clip-path="url(#a)"><image href="screens/string.png" width="270" height="532" preserveAspectRatio="xMidYMin slice"/></g>
+  </g>
+  <g transform="translate(656 110)">
+    <rect x="-8" y="-8" width="286" height="548" rx="32" fill="#252B36"/>
+    <g clip-path="url(#a)"><image href="screens/list.png" width="270" height="532" preserveAspectRatio="xMidYMin slice"/></g>
+  </g>
+</svg>

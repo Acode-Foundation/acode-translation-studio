@@ -1,0 +1,25 @@
+{
+  "name": "acode-translation-studio",
+  "version": "0.1.0",
+  "description": "Translate Acode visually: find untranslated strings, edit them side by side with English, and send a pull request from your phone.",
+  "main": "dist/main.js",
+  "repository": "https://github.com/Acode-Foundation/acode-translation-studio.git",
+  "author": "Acode Foundation",
+  "license": "MIT",
+  "dependencies": {
+    "acode-plugin-types": "^1.12.9",
+    "preact": "^10.27.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.2",
+    "jszip": "^3.10.1",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "dev": "node esbuild.config.mjs --serve",
+    "build": "tsc --noEmit && node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "context": "node scripts/build-context.mjs"
+  },
+  "browserslist": "cover 100%,not android < 5"
+}

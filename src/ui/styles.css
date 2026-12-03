@@ -1,0 +1,1031 @@
+/* Translation Studio. Every color comes from the active Acode theme. */
+.ts-root {
+	--bg: var(--secondary-color);
+	--fg: var(--secondary-text-color);
+	--accent: var(--button-background-color);
+	--on-accent: var(--button-text-color);
+	--line: var(--border-color);
+	--accent-fg: var(--active-color);
+	--danger-fg: var(--danger-color);
+	--warn-fg: var(--error-text-color);
+	--muted: var(--fg);
+	--tint: rgba(127, 127, 127, 0.1);
+	--tint-strong: rgba(127, 127, 127, 0.18);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	color: var(--fg);
+	background: var(--bg);
+	font-size: 15px;
+	line-height: 1.45;
+	text-align: start;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.ts-root.ts-sidebar {
+	--bg: var(--primary-color);
+	--fg: var(--primary-text-color);
+	background: none;
+}
+
+/* Theme accents are picked for fills. Mixing in the text color keeps them
+   readable as text in both light and dark themes. */
+@supports (color: color-mix(in srgb, red, blue)) {
+	.ts-root {
+		--accent-fg: color-mix(in srgb, var(--active-color) 70%, var(--fg));
+		--danger-fg: color-mix(in srgb, var(--danger-color) 70%, var(--fg));
+		--warn-fg: color-mix(in srgb, var(--error-text-color) 65%, var(--fg));
+		--muted: color-mix(in srgb, var(--fg) 68%, transparent);
+		--tint: color-mix(in srgb, var(--fg) 6%, transparent);
+		--tint-strong: color-mix(in srgb, var(--fg) 12%, transparent);
+	}
+}
+
+.ts-root *,
+.ts-root *::before,
+.ts-root *::after {
+	box-sizing: border-box;
+}
+
+:where(.ts-root) :is(h2, h3, p, ol, figure, pre, hr) {
+	margin: 0;
+	padding: 0;
+}
+
+:where(.ts-root) :is(h2, h3) {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+:where(.ts-root) button {
+	appearance: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: inherit;
+	cursor: pointer;
+}
+
+:where(.ts-root) button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.ts-root :is(button, summary):focus-visible {
+	outline: 2px solid var(--accent-fg);
+	outline-offset: -2px;
+}
+
+.ts-icon {
+	flex: none;
+	display: block;
+}
+
+/* ---------- controls ---------- */
+.ts-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 8px 16px;
+	border-radius: 8px;
+	background: var(--tint-strong);
+	font-weight: 600;
+	text-align: center;
+}
+
+.ts-btn.primary {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.ts-btn.danger {
+	color: var(--danger-fg);
+}
+
+.ts-btn.grow {
+	flex: 1;
+}
+
+.ts-btn:active:not(:disabled) {
+	opacity: 0.8;
+}
+
+.ts-icon-btn {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 8px;
+	color: var(--muted);
+}
+
+.ts-icon-btn:active:not(:disabled) {
+	background: var(--tint-strong);
+}
+
+.ts-icon-btn.is-spinning .ts-icon {
+	animation: ts-spin 0.9s linear infinite;
+}
+
+.ts-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 40px;
+	color: var(--accent-fg);
+	font-size: 14px;
+}
+
+.ts-link.danger {
+	color: var(--danger-fg);
+}
+
+.ts-search {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 40px;
+	padding-inline: 12px 4px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: var(--tint);
+	color: var(--muted);
+}
+
+.ts-search:focus-within {
+	border-color: var(--accent-fg);
+}
+
+.ts-root .ts-search input,
+#sidebar .ts-search input {
+	flex: 1;
+	width: 0;
+	min-width: 0;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--fg);
+	font: inherit;
+	text-indent: 0;
+}
+
+.ts-search button {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 100%;
+}
+
+/* 16px stops iOS from zooming in when the field gets focus. */
+.ts-root .ts-textarea,
+.ts-root .ts-field input {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 12px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	outline: 0;
+	background: var(--tint);
+	color: var(--fg);
+	font-family: inherit;
+	font-size: 16px;
+	line-height: 1.45;
+	text-indent: 0;
+	resize: none;
+}
+
+.ts-root .ts-field input {
+	height: 44px;
+	padding-block: 0;
+}
+
+.ts-root .ts-textarea:focus,
+.ts-root .ts-field input:focus {
+	border-color: var(--accent-fg) !important;
+}
+
+.ts-root :is(input, textarea)::placeholder {
+	color: var(--muted);
+	opacity: 1;
+}
+
+.ts-spinner {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border: 2px solid var(--tint-strong);
+	border-top-color: currentColor;
+	border-radius: 50%;
+	animation: ts-spin 0.8s linear infinite;
+}
+
+@keyframes ts-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.ts-accent {
+	color: var(--accent-fg);
+}
+
+.ts-warn {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--warn-fg);
+	font-size: 14px;
+}
+
+.ts-note {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.ts-rule {
+	width: 100%;
+	height: 1px;
+	border: 0;
+	background: var(--line);
+}
+
+.ts-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 48px 24px;
+	text-align: center;
+}
+
+.ts-empty p {
+	max-width: 36ch;
+	color: var(--muted);
+}
+
+.ts-scroll {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+/* ---------- sidebar ---------- */
+.ts-side {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+	padding-inline: 8px;
+}
+
+.ts-side-head {
+	display: flex;
+	align-items: center;
+	padding-inline-start: 8px;
+}
+
+.ts-side-head strong {
+	flex: 1;
+	font-weight: 600;
+}
+
+.ts-side-list {
+	flex: 1;
+	min-height: 0;
+	max-height: 100%;
+	margin-top: 8px;
+	padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+	overflow-y: auto;
+}
+
+.ts-side-list .ts-rule {
+	margin-block: 8px;
+}
+
+.ts-loading {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 8px;
+	color: var(--muted);
+}
+
+.ts-lang {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0 8px;
+	width: 100%;
+	min-height: 52px;
+	padding: 7px 8px;
+	border-radius: 8px;
+	align-content: center;
+}
+
+.ts-lang:disabled:not([aria-busy="true"]) {
+	opacity: 0.6;
+}
+
+.ts-lang-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ts-lang-done {
+	color: var(--muted);
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+
+.ts-lang-meta {
+	grid-column: 1 / -1;
+	display: flex;
+	gap: 10px;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+/* ---------- language tab ---------- */
+.ts-work {
+	position: relative;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.ts-pane-list,
+.ts-pane-detail {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+
+.ts-pane-list {
+	flex: 1;
+}
+
+/* Stays laid out under the editor, so the list keeps its scroll position. */
+.ts-pane-list.is-covered {
+	visibility: hidden;
+}
+
+.ts-pane-detail {
+	position: absolute;
+	inset: 0;
+	background: var(--bg);
+}
+
+.is-wide {
+	flex-direction: row;
+}
+
+.is-wide .ts-pane-list {
+	flex: 0 0 340px;
+	border-inline-end: 1px solid var(--line);
+}
+
+.is-wide .ts-pane-detail {
+	position: static;
+	flex: 1;
+}
+
+.ts-tools {
+	padding: 10px 12px 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.ts-filters {
+	display: flex;
+	gap: 18px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.ts-filters::-webkit-scrollbar {
+	display: none;
+}
+
+.ts-filters button {
+	flex: none;
+	min-height: 44px;
+	border-bottom: 2px solid transparent;
+	color: var(--muted);
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+.ts-filters button[aria-pressed="true"] {
+	border-color: var(--accent-fg);
+	color: var(--fg);
+	font-weight: 600;
+}
+
+.ts-filters span {
+	color: var(--muted);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+
+.ts-area {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	padding: 14px 16px 6px;
+	background: var(--bg);
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.ts-row {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 100%;
+	min-height: 52px;
+	padding: 9px 16px;
+}
+
+.ts-row[aria-current="true"] {
+	background: var(--tint-strong);
+}
+
+.ts-row:active,
+.ts-lang:active {
+	background: var(--tint);
+}
+
+@media (hover: hover) {
+	.ts-row:not([aria-current="true"]):hover,
+	.ts-lang:not(:disabled):hover,
+	.ts-related:hover {
+		background: var(--tint);
+	}
+}
+
+.ts-row-en,
+.ts-row-value {
+	display: -webkit-box;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.ts-row-value {
+	color: var(--muted);
+}
+
+.ts-row-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 10px;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.ts-row-meta .ts-warn {
+	font-size: inherit;
+}
+
+.ts-more {
+	height: 48px;
+}
+
+.ts-bar {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+	border-top: 1px solid var(--line);
+	background: var(--bg);
+}
+
+.ts-bar > span {
+	flex: 1;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+/* ---------- one string ---------- */
+.ts-detail-head {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 48px;
+	/* Leaves room for Acode's floating terminal handle on the right edge. */
+	padding-inline: 4px 32px;
+	border-bottom: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.ts-detail-head > span {
+	flex: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.ts-detail-head > span:first-child {
+	padding-inline-start: 12px;
+}
+
+.ts-detail {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-width: 680px;
+	margin-inline: auto;
+	padding: 16px 16px 32px;
+}
+
+.ts-where {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.ts-english {
+	font-size: 19px;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+.ts-token {
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: var(--tint-strong);
+	font-family: ui-monospace, "Roboto Mono", Menlo, monospace;
+	font-size: 0.86em;
+}
+
+.ts-space {
+	color: var(--accent-fg);
+}
+
+.ts-tokens {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.ts-tokens .ts-token {
+	min-height: 36px;
+	padding-inline: 12px;
+	border-radius: 8px;
+	color: var(--fg);
+	font-size: 14px;
+}
+
+/* ---------- preview ---------- */
+.ts-preview-stage {
+	display: grid;
+	place-items: center;
+	padding: 20px 16px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	font-size: 14px;
+}
+
+.ts-preview mark {
+	background: none;
+	color: inherit;
+}
+
+.ts-mock-toast,
+.ts-mock-dialog,
+.ts-mock-menu,
+.ts-mock-tooltip {
+	max-width: 100%;
+	border: 1px solid var(--line);
+	border-radius: var(--popup-border-radius, 4px);
+	background: var(--popup-background-color);
+	color: var(--popup-text-color);
+}
+
+.ts-mock-toast {
+	padding: 10px 16px;
+}
+
+.ts-mock-tooltip {
+	padding: 4px 8px;
+	font-size: 12px;
+}
+
+.ts-mock-dialog {
+	display: grid;
+	gap: 8px;
+	width: 260px;
+	padding: 14px;
+}
+
+.ts-mock-dialog > div {
+	display: flex;
+	justify-content: flex-end;
+	gap: 20px;
+	opacity: 0.6;
+}
+
+.ts-mock-menu {
+	width: 200px;
+	padding: 10px 14px;
+}
+
+.ts-mock-setting {
+	display: grid;
+	gap: 2px;
+	width: 100%;
+	max-width: 320px;
+}
+
+.ts-mock-setting small {
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.ts-mock-button {
+	max-width: 100%;
+	padding: 8px 16px;
+	border-radius: 4px;
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.ts-mock-input {
+	width: 220px;
+	padding-block: 6px;
+	border-bottom: 1px solid var(--muted);
+	color: var(--muted);
+}
+
+.ts-mock-page {
+	width: 100%;
+	max-width: 320px;
+	padding: 12px 16px;
+	background: var(--primary-color);
+	color: var(--primary-text-color);
+	font-weight: 600;
+}
+
+.ts-mock-section {
+	width: 100%;
+	max-width: 320px;
+	color: var(--accent-fg);
+	font-weight: 600;
+}
+
+/* ---------- context ---------- */
+.ts-context {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	margin-top: 8px;
+}
+
+.ts-context h3 {
+	margin-bottom: 4px;
+	font-size: 14px;
+}
+
+.ts-related {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: calc(100% + 16px);
+	min-height: 44px;
+	margin-inline: -8px;
+	padding: 6px 8px;
+	border-radius: 8px;
+	overflow-wrap: anywhere;
+	font-size: 14px;
+}
+
+.ts-related span + span,
+.ts-other span:first-child {
+	color: var(--muted);
+}
+
+.ts-root summary {
+	min-height: 44px;
+	padding-block: 11px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.ts-other {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr);
+	gap: 12px;
+	padding-block: 6px;
+	overflow-wrap: anywhere;
+	font-size: 14px;
+}
+
+.ts-snippet {
+	min-height: 60px;
+	margin-bottom: 8px;
+}
+
+.ts-snippet .ts-link {
+	overflow-wrap: anywhere;
+	font-size: 13px;
+}
+
+.ts-snippet pre {
+	padding-block: 10px;
+	border-radius: 8px;
+	background: var(--tint);
+	font-family: ui-monospace, "Roboto Mono", Menlo, monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	overflow-x: auto;
+}
+
+.ts-snippet pre span {
+	display: block;
+	width: max-content;
+	min-width: 100%;
+	padding-inline: 12px;
+	white-space: pre;
+}
+
+.ts-snippet pre .is-hit {
+	background: var(--tint-strong);
+}
+
+.ts-keyname {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.ts-keyname code {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+/* ---------- review ---------- */
+.ts-change {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	max-width: 760px;
+	margin-inline: auto;
+	padding-inline: 16px 4px;
+	border-bottom: 1px solid var(--line);
+}
+
+.ts-change > button:first-child {
+	flex: 1;
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+	padding-block: 12px;
+	overflow-wrap: anywhere;
+}
+
+.ts-change ins {
+	text-decoration: none;
+}
+
+.ts-change del {
+	color: var(--muted);
+}
+
+/* ---------- sheet ---------- */
+.ts-scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.ts-sheet {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 100%;
+	max-width: 480px;
+	max-height: 92%;
+	padding: 4px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+	border-radius: 14px 14px 0 0;
+	overflow-y: auto;
+	background: var(--bg);
+}
+
+.ts-sheet > * {
+	flex: none;
+}
+
+.ts-sheet-head {
+	display: flex;
+	align-items: center;
+	margin-inline-end: -12px;
+}
+
+.ts-sheet-head h2 {
+	flex: 1;
+	font-size: 17px;
+}
+
+.ts-howto {
+	display: grid;
+	gap: 6px;
+	padding-inline-start: 20px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.ts-links {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.ts-steps {
+	display: grid;
+	gap: 10px;
+	list-style: none;
+}
+
+.ts-steps li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ts-steps li > span {
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+}
+
+.ts-steps [data-state="next"] {
+	color: var(--muted);
+}
+
+.ts-steps [data-state="error"] {
+	color: var(--danger-fg);
+}
+
+@media (min-width: 760px) {
+	.ts-scrim {
+		align-items: center;
+	}
+
+	.ts-sheet {
+		border-radius: 14px;
+	}
+}
+
+/* ---------- settings ---------- */
+.ts-settings {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 32px;
+	max-width: 560px;
+	margin-inline: auto;
+	padding: 20px 16px 40px;
+}
+
+.ts-settings section {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.ts-field {
+	display: grid;
+	gap: 6px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.ts-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+}
+
+.ts-radio {
+	display: flex;
+	gap: 12px;
+	min-height: 44px;
+}
+
+.ts-root .ts-radio input {
+	appearance: auto;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin: 1px 0 0;
+	accent-color: var(--accent);
+}
+
+.ts-radio small {
+	display: block;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.ts-path {
+	color: var(--muted);
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts-root * {
+		animation-duration: 3s !important;
+	}
+}
+
+/* ---------- clarity additions ---------- */
+.ts-missing {
+	font-style: italic;
+}
+
+.ts-preview h3 {
+	margin-bottom: 6px;
+	font-size: 14px;
+}
+
+.ts-preview .ts-note {
+	margin-top: 6px;
+	font-size: 13px;
+}
+
+.ts-ghost {
+	display: block;
+	width: 70%;
+	height: 8px;
+	margin-top: 6px;
+	border-radius: 4px;
+	background: var(--tint-strong);
+}
+
+.ts-toggle {
+	gap: 6px;
+}
+
+.ts-toggle[aria-pressed="true"] {
+	color: var(--accent-fg);
+}
+
+.ts-change-en {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.ts-edited {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: -4px;
+}
+
+.ts-edited span {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.ts-edited .ts-link {
+	min-height: 32px;
+	font-size: 13px;
+}
