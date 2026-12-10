@@ -78,11 +78,20 @@ Your edits are always applied to the newest file. Missing keys are added and out
 
 If you cloned Acode on your device, open **Translation settings**, choose **A folder on this device** and pick the clone's `src/lang` folder. Strings load from there, and **Save to lang** writes your edits straight into the file.
 
-## Privacy
+## Network and privacy
 
-- Your edits and GitHub token are stored only in Acode on your device.
-- The plugin talks only to GitHub: `raw.githubusercontent.com` to read language files, and `api.github.com` to open pull requests.
-- No analytics and no other servers.
+Nothing is downloaded when Acode starts. The plugin goes online only when you use it:
+
+| When | What |
+| --- | --- |
+| You first open the **Translate** panel | The list of languages and `en-us.json`. Each language file once, to show progress. Progress is then cached for 6 hours. |
+| You open a language | Nothing new if it was already loaded for progress. |
+| You open **In other languages** or **In Acode's code** | Those files, once. |
+| You send a pull request | GitHub's API, only with your token. |
+
+- Strings come from `Acode-Foundation/Acode` on `main` by default. You can pick another repository, branch or a local folder in settings.
+- It uses only `raw.githubusercontent.com` and `api.github.com`, through Acode's own `fetch`. It never replaces `fetch`.
+- Your edits and your token stay in Acode on your device. No analytics, no other servers.
 
 ## Troubleshooting
 
@@ -99,17 +108,28 @@ If you cloned Acode on your device, open **Translation settings**, choose **A fo
 The plugin is written in TypeScript with Preact, from the [Acode Preact template](https://github.com/Acode-Foundation/acode-plugin-preact). It uses Acode's sidebar app and custom editor tab APIs.
 
 ```sh
-npm install
-npm run dev                        # watch, and serve plugin.zip on port 3000
-npm run build                      # typecheck and write plugin.zip
-npm run context -- /path/to/Acode  # refresh where each string is used
+bun install
+bun run dev                    # watch, and serve plugin.zip on port 3000
+bun run build                  # typecheck and write plugin.zip
+bun run test                   # string handling and context data
+bun run context /path/to/Acode # refresh where each string is used
 ```
 
 To try a build, install it in Acode from **Plugins → + → Remote** with `http://<your-computer's-ip>:3000/plugin.zip`. To preview the interface in a browser with stand-in Acode APIs, open `http://localhost:3000/dev/preview.html`. Add `?theme=light` for the light theme.
 
 ### Keeping the context up to date
 
-`src/data/context.json` records where every string is used: the file, the line and the kind of UI. `scripts/build-context.mjs` builds it by parsing Acode's source with the TypeScript compiler. Run it whenever Acode's strings change. Add `--missing` to list strings it couldn't find.
+`src/data/context.json` records where every string is used: the file, the line and the kind of UI. `scripts/build-context.mjs` builds it by parsing Acode's source with the TypeScript compiler. Add `--missing` to list strings it couldn't find.
+
+A weekly workflow re-reads Acode's `main` and opens a pull request when the locations change. You can also run it from the Actions tab.
+
+### Releasing
+
+1. Bump `version` in `plugin.json` and `package.json`, and add the release to `changelogs.md`.
+2. Publish a GitHub release tagged with that version (`v0.2.0` or `0.2.0`).
+3. The **Publish to Acode** workflow tests, builds and uploads `plugin.zip` to acode.app. The first release submits the plugin for review.
+
+It needs an `acode-store` environment with an `ACODE_API_KEY` secret: an Acode API key with the **Publish updates** and **Submit plugins** permissions.
 
 ### Layout
 
@@ -121,7 +141,9 @@ src/lib/strings.ts    statuses, checks, building the language file
 src/lib/github.ts     pull requests
 src/ui/               the interface and its styles
 scripts/              the string location indexer
+test/                 tests, run with bun
 assets/               icon and readme images (SVG sources included)
+.github/workflows/    CI, publishing, weekly context refresh
 ```
 
 Editor tabs render inside a Shadow DOM, so the stylesheet is handed to the tab and `document` queries don't reach inside it.

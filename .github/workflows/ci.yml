@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run build
+
+      - name: Check the packaged plugin
+        run: |
+          for file in plugin.json main.js icon.png LICENSE; do
+            unzip -Z1 plugin.zip | grep -qx "$file" || { echo "::error::plugin.zip is missing $file"; exit 1; }
+          done
+          for key in readme changelogs; do
+            file=$(jq -r ".$key" plugin.json)
+            unzip -p plugin.zip "$file" | cmp - "$file"
+          done

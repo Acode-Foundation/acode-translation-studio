@@ -1,0 +1,58 @@
+name: Refresh string locations
+
+# Re-reads Acode's source and opens a pull request when the places strings
+# are used have changed, so the context shown to translators stays accurate.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: Acode-Foundation/Acode
+          path: acode
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile
+      - run: bun run context -- acode
+
+      - name: Skip if only the commit changed
+        id: diff
+        run: |
+          # The pinned commit changes on every run. Only open a PR when a usage moved.
+          if git diff --quiet -- src/data/context.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif [ "$(jq -c 'del(.commit)' src/data/context.json)" = "$(git show HEAD:src/data/context.json | jq -c 'del(.commit)')" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.diff.outputs.changed == 'true'
+        run: bun run test
+
+      - if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: refresh-string-locations
+          add-paths: src/data/context.json
+          commit-message: "chore: refresh string locations from Acode"
+          title: "chore: refresh string locations from Acode"
+          body: Updates `src/data/context.json` from the latest Acode `main`, so strings show where they are used today.
+          delete-branch: true

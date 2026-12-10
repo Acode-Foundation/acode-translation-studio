@@ -13,8 +13,14 @@
     "strict": true,
     "skipLibCheck": true,
     "outDir": "dist",
-    "types": ["acode-plugin-types"]
+    "types": [
+      "acode-plugin-types"
+    ]
   },
-  "include": ["src/**/*"],
-  "exclude": ["./dist/**/*"]
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "./dist/**/*"
+  ]
 }
